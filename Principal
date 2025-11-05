@@ -1,0 +1,109 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+// Classe Main
+public class Main {
+
+    public static void main(String[] args) {
+
+        // Introdução do projeto
+        System.out.println("\nSeja bem-vindo(a) ao seu Gerenciador de Tarefas");
+        System.out.println("=".repeat(70));
+
+        // Criando objetos
+        Scanner entrada = new Scanner(System.in);
+        ListaOpcoes lista = new ListaOpcoes();
+        ArrayList<Tarefa> listaTarefas = new ArrayList<>();
+
+        // Loop principal
+        boolean rodando = true;
+        while (rodando) {
+
+            // Exibe as opções
+            for (String item : lista.getLista()) {
+                System.out.println(item);
+            }
+
+            // Escolha do usuário
+            System.out.print("Faça sua escolha: ");
+            String opcao = entrada.nextLine();
+            System.out.println("=".repeat(70));
+
+            // Adicionar tarefa
+            if ("1".equals(opcao)) {
+                System.out.println("\uD83D\uDCDD Informações da tarefa\n");
+
+                System.out.print("Título: ");
+                String titulo = entrada.nextLine();
+
+                System.out.print("Descrição: ");
+                String descricao = entrada.nextLine();
+
+                System.out.print("Status: ");
+                String status = entrada.nextLine();
+                System.out.println("=".repeat(70));
+
+                // Criação da tarefa
+                Tarefa t = new Tarefa(titulo, descricao, status);
+                listaTarefas.add(t);
+
+                System.out.println("✅ Tarefa criada com sucesso!");
+                t.mostrar();
+                System.out.println("=".repeat(70));
+            }
+
+            // Listar tarefas
+            else if ("2".equals(opcao)) {
+                if (listaTarefas.isEmpty()) {
+                    System.out.println("⚠️ Não há tarefas na lista.\n");
+                } else {
+                    System.out.println("\uD83D\uDCCB Lista das Tarefas\n");
+                    int q = 1;
+                    for (Tarefa t : listaTarefas) {
+                        System.out.println("\u001B[33m" + q + "-" + "\u001B[0m");
+                        t.mostrar();
+                        q++;
+                        System.out.println("=".repeat(70));
+                    }
+                }
+            }
+
+            // Remover tarefa
+            else if ("3".equals(opcao)) {
+                if (listaTarefas.isEmpty()) {
+                    System.out.println("⚠️ Não há tarefas para remover.\n");
+                } else {
+                    System.out.println("📋 Tarefas disponíveis:");
+                    for (int i = 0; i < listaTarefas.size(); i++) {
+                        System.out.println("\u001B[33m" + (i + 1) + " - " + "\u001B[0m1" + listaTarefas.get(i).titulo);
+                    }
+
+                    System.out.print("Digite o número da tarefa para remover: ");
+                    int indice = Integer.parseInt(entrada.nextLine()) - 1;
+
+                    if (indice >= 0 && indice < listaTarefas.size()) {
+                        listaTarefas.remove(indice);
+                        System.out.println("✅ Tarefa removida com sucesso!\n");
+                    } else {
+                        System.out.println("❌ Número inválido.\n");
+                    }
+                }
+            }
+
+            // Sair do programa
+            else if ("4".equals(opcao)) {
+                rodando = false;
+                System.out.println("👋 Saindo do gerenciador. Até logo!");
+            }
+
+            // Opção inválida
+            else {
+                System.out.println("❌ Opção inválida. Tente novamente.\n");
+            }
+
+            System.out.println("=".repeat(70));
+        }
+
+        entrada.close();
+    }
+}
